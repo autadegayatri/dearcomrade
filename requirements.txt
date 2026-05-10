@@ -1,0 +1,7 @@
+flask
+transformers
+torch
+scikit-learn
+pandas
+fastapi
+uvicorn[standard]

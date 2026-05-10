@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Dear Comrade AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome Back</h1>
+        <div class="form-box">
+            <input type="text" id="loginUser" placeholder="Username">
+            <input type="password" id="loginPass" placeholder="Password">
+            <button id="loginBtn">Login</button>
+        </div>
+        <p>Don't have an account? <a href="register.html">Register here</a>.</p>
+        <div id="loginResult" class="result"></div>
+    </div>
+    <script>
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const user = document.getElementById('loginUser').value.trim();
+            const pwd = document.getElementById('loginPass').value;
+            if (!user || !pwd) return;
+            fetch('http://127.0.0.1:5000/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ username: user, password: pwd })
+            })
+            .then(res => res.json().then(data => ({status: res.status, body: data})))
+            .then(({status, body}) => {
+                const div = document.getElementById('loginResult');
+                if (status === 200) {
+                    div.textContent = 'Login successful. Redirecting to chat...';
+                    setTimeout(() => window.location='index.html', 1200);
+                } else {
+                    div.textContent = body.error || 'Error';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    import ai.main
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\ai\main.py", line 11, in <module>
+    from .emotion import detect_emotion
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\ai\emotion.py", line 5, in <module>
+    from transformers import pipeline
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\venv\Lib\site-packages\transformers\__init__.py", line 30, in <module>
+    from . import dependency_versions_check
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\venv\Lib\site-packages\transformers\dependency_versions_check.py", line 16, in <module>
+    from .utils.versions import require_version, require_version_core
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\venv\Lib\site-packages\transformers\utils\__init__.py", line 22, in <module>
+    from .auto_docstring import (
+    ...<10 lines>...
+    )
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\venv\Lib\site-packages\transformers\utils\auto_docstring.py", line 32, in <module>
+    from .generic import ModelOutput
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\venv\Lib\site-packages\transformers\utils\generic.py", line 41, in <module>
+    import torch
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\venv\Lib\site-packages\torch\__init__.py", line 280, in <module>
+    _load_dll_libraries()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\venv\Lib\site-packages\torch\__init__.py", line 263, in _load_dll_libraries
+    raise err
+OSError: [WinError 1114] A dynamic link library (DLL) initialization routine failed. Error loading "C:\Users\Omsai\Desktop\Sample1\Dear-Comrade-AI\venv\Lib\site-packages\torch\lib\c10.dll" or one of its dependencies.
